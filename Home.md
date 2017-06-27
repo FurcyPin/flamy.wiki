@@ -10,7 +10,7 @@ Welcome to the **Flamy** wiki!
 Quick Links :
 
 * [Flamy Overview](Overview)
-* [Setup guide](Setup\ Guide)
+* [Setup guide](Setup%20Guide)
 * [Getting started](Getting Started) 
 * [Configuring Flamy](Configuring Flamy)
 * [List of Flamy commands](List of Commands)
