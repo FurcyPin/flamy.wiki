@@ -41,7 +41,7 @@ We encourage the community to contribute by building such bridges
 between flamy and other great open source schedulers.
 
 
-### [Getting started](getting_started) 
+### [Getting started](Getting%20Started) 
 
 
 

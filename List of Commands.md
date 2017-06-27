@@ -1,4 +1,4 @@
-**[HOME](Home)** > **[List of Flamy commands](List of Commands)**
+**[HOME](Home)** > **[List of Flamy commands](List%20of%20Commands)**
 
 ### Most flamy commands have the following form:
 
@@ -74,7 +74,7 @@ prefixed by the path of the flamy executable and directly run in a bash script.*
 
 ## describe
 *Similar to show commands, but display more information, and take more time to run.
- We recommend to enable direct metastore access [as explained here](Setting up direct Metastore access).*
+ We recommend to enable direct metastore access [as explained here](Setting%20up%20direct%20Metastore%20access).*
 
 `flamy describe schemas --on ENV`  
 *List all schemas with their properties (size, last modification time)*  

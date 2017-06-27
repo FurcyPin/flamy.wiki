@@ -11,7 +11,7 @@ Quick Links :
 
 * [Flamy Overview](Overview)
 * [Setup guide](Setup%20Guide)
-* [Getting started](Getting Started) 
-* [Configuring Flamy](Configuring Flamy)
-* [List of Flamy commands](List of Commands)
+* [Getting started](Getting%20Started) 
+* [Configuring Flamy](Configuring%20Flamy)
+* [List of Flamy commands](List%20of%20Commands)
 

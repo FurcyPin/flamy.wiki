@@ -1,7 +1,7 @@
-[**ABOUT FLAMY**](home)
+[**ABOUT FLAMY**](Home)
 
 **Introduction**  
-- [Flamy overview](overview)  
-- [Setup Guide](Setup Guide)  
-- [Getting started](Getting Started)
+- [Flamy overview](Overview)  
+- [Setup Guide](Setup%20Guide)  
+- [Getting started](Getting%20Started)
 

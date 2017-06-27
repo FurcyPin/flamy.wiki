@@ -1,4 +1,4 @@
-**[HOME](Home)** > **[Setup Guide](setup_guide)** > **[Direct metastore access](Setting up direct Metastore access)**
+**[HOME](Home)** > **[Setup Guide](Setup%20Guide)** > **[Direct metastore access](Setting%20up%20direct%20Metastore%20access)**
 
 Flamy can perform some actions such as metadata retrieval from Hive's Metastore. 
 It can perform many useful actions such as listing all the schemas, tables, or partitions with useful associated information.

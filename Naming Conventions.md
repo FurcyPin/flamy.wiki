@@ -1,4 +1,4 @@
-**[HOME](Home)** > **[Naming Conventions](Naming Conventions)**
+**[HOME](Home)** > **[Naming Conventions](Naming%20Conventions)**
 
 
 ## Flamy's Naming Conventions for Hive entities

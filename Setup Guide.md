@@ -1,4 +1,4 @@
-**[HOME](Home)** > **[Setup Guide](Setup Guide)**
+**[HOME](Home)** > **[Setup Guide](Setup%20Guide)**
 
 ### Dependencies
 
@@ -47,8 +47,8 @@ will help you troubleshoot any configuration issue.
 ### Next steps
 
 - Try the [demo](Demo)
-- Configure flamy by editing `target/universal/stage/conf/flamy.properties` (See the [configuration guide](Configuring Flamy))
-- Check out [the list of all commands available in Flamy](List of Commands).
+- Configure flamy by editing `target/universal/stage/conf/flamy.properties` (See the [configuration guide](Configuring%20Flamy))
+- Check out [the list of all commands available in Flamy](List%20of%20Commands).
 
 ### (Optionnal) Running unit tests
 
@@ -63,7 +63,7 @@ It can perform many useful actions such as listing all the schemas, tables, or p
 
 For this Flamy can use either the Thrift client (HiveMetastoreClient) provided by Hive or directly connect to the metastore database via JDBC.
 While the first method works out of the box, it is often much slower than the second.
-On the other hand, the JDBC connection requires some configuration on the Hive Metastore's side, [as explained here](Setting up direct Metastore access).
+On the other hand, the JDBC connection requires some configuration on the Hive Metastore's side, [as explained here](Setting%20up%20direct%20Metastore%20access).
 
 
 

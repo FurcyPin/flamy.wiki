@@ -1,4 +1,4 @@
-**[HOME](Home)** > **[Configuring Flamy](Configuring Flamy)**
+**[HOME](Home)** > **[Configuring Flamy](Configuring%20Flamy)**
 
 You can check your configuration with the command `flamy config [--on ENV]`
 
