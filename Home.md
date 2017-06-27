@@ -1,1 +1,17 @@
-Welcome to the flamy wiki!
+Welcome to the **Flamy** wiki!
+
+**Flamy** is an all-in-one command line tool that helps you :
+
+- Manage your Hive database on Hadoop or AWS
+- Keep your SQL tables and queries clean and well-defined
+- Easily design, control and execute complex data workflows
+- Automatically infer and visualize dependencies between SQL queries
+
+Quick Links :
+
+* [Flamy Overview](Overview)
+* [Setup guide](Setup Guide)
+* [Getting started](Getting Started) 
+* [Configuring Flamy](Configuring Flamy)
+* [List of Flamy commands](List of Commands)
+
