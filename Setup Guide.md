@@ -1,17 +1,17 @@
 **[HOME](Home)** > **[Setup Guide](Setup%20Guide)**
 
-### Dependencies
+## Dependencies
 
 Flamy requires the program [`dot`](http://www.graphviz.org/) to be able to print table dependency graphs.  
 It also requires [`sbt`](http://www.scala-sbt.org/) to compile.
 
-##### Debian-based
+#### Debian-based
 
 ```bash
 apt-get install graphviz libgraphviz-dev sbt
 ```
 
-##### Mac OS X
+#### Mac OS X
 
 Install brew if not already installed
 ```bash
@@ -23,7 +23,7 @@ Install graphviz
 brew install graphviz sbt
 ```
 
-### Compilation
+## Compilation
 
 ```
 sbt clean stage
@@ -44,11 +44,6 @@ target/universal/stage/bin/flamy shell
 Once in the shell, the `help` command will list all the available commands and their options, and the `show conf` command
 will help you troubleshoot any configuration issue.
 
-### Next steps
-
-- Try the [demo](Demo)
-- Configure flamy by editing `target/universal/stage/conf/flamy.properties` (See the [configuration guide](Configuring%20Flamy))
-- Check out [the list of all commands available in Flamy](List%20of%20Commands).
 
 ### (Optionnal) Running unit tests
 
@@ -64,6 +59,22 @@ It can perform many useful actions such as listing all the schemas, tables, or p
 For this Flamy can use either the Thrift client (HiveMetastoreClient) provided by Hive or directly connect to the metastore database via JDBC.
 While the first method works out of the box, it is often much slower than the second.
 On the other hand, the JDBC connection requires some configuration on the Hive Metastore's side, [as explained here](Setting%20up%20direct%20Metastore%20access).
+
+### (Optionnal) local install :
+
+#### Ubuntu
+In your .basrhc, add this and set FLAMY_HOME to the correct value :
+```
+FLAMY_HOME=<PATH_TO_FLAMY_INSTALL_DIR> 
+alias flamy=$FLAMY_HOME/bin/flamy
+```
+
+## Next steps
+
+- Try the [demo](Demo)
+- Configure flamy by editing `target/universal/stage/conf/flamy.properties` (See the [configuration guide](Configuring%20Flamy))
+- Check out [the list of all commands available in Flamy](List%20of%20Commands).
+
 
 
 
