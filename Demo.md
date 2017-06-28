@@ -22,24 +22,7 @@ start the demo:
 ```
 
 and type a your first flamy command
-```
-show tables
-```
-
-You should obtain the following result:
-```
-Found 7 tables in 3 schemas :
-    - facts (1) : 
-        - http_status
-    - nasa_access (4) : 
-        - daily_logs
-        - daily_url_error_rates
-        - daily_urls
-        - daily_urls_with_error
-    - nasa_access_import (2) : 
-        - daily_logs
-        - raw_data
-```
+[![asciicast](https://asciinema.org/a/k2kMQOBx3PI7U0h2OQSKFjjP5.png)](https://asciinema.org/a/k2kMQOBx3PI7U0h2OQSKFjjP5)
 
 ### Part 1. Local commands 
 
