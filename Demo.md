@@ -114,6 +114,7 @@ graphs printed at :
 
 Normally, a new window should automatically open and show you these images
 (You should be able to see the second one by pressing the right arrow):
+
 <img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20_light.png" alt="NASA graph light" width="300"/> 
 <img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph" width="400"/>
 
