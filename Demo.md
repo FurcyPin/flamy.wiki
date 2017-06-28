@@ -114,9 +114,10 @@ graphs printed at :
 
 Normally, a new window should automatically open and show you this image.
 
-<img src="http://gitlab.dev.dataminem.net/flaminem/flamy-demo/raw/master/images/graph%20_light.png" alt="NASA graph light" width="300"/> 
+
+<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20_light.png" alt="NASA graph light" width="300"/> 
 You should also be able to see this one by pressing the right arrow.
-<img src="http://gitlab.dev.dataminem.net/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph" width="400"/>
+<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph" width="400"/>
 If not, you can also try right-clicking or ctrl-clicking on the url (fi<span>le://</span>/.../graph%20.png) displayed by the shell to open the file.
 
 This is one of flamy's main feature: flamy just parsed the whole `model/` folder, found and parsed all the `CREATE.hql` and `POPULATE.hql` files,
