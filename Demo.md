@@ -21,8 +21,25 @@ start the demo:
 ./demo.sh
 ```
 
-and type a your first flamy command
-[![asciicast](https://asciinema.org/a/k2kMQOBx3PI7U0h2OQSKFjjP5.png)](https://asciinema.org/a/k2kMQOBx3PI7U0h2OQSKFjjP5)
+and type a your first flamy command:
+```
+show tables
+```
+
+You should obtain the following result:
+```
+Found 7 tables in 3 schemas :
+    - facts (1) : 
+        - http_status
+    - nasa_access (4) : 
+        - daily_logs
+        - daily_url_error_rates
+        - daily_urls
+        - daily_urls_with_error
+    - nasa_access_import (2) : 
+        - daily_logs
+        - raw_data
+```
 
 ### Part 1. Local commands 
 
@@ -97,7 +114,6 @@ graphs printed at :
 
 Normally, a new window should automatically open and show you these images
 (You should be able to see the second one by pressing the right arrow):
-
 <img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20_light.png" alt="NASA graph light" width="300"/> 
 <img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph" width="400"/>
 
