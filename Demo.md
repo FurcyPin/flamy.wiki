@@ -5,7 +5,7 @@ and show how we can use Hive, Spark and Flamy to build a small ETL pipeline.
 
 ### Part 0. Starting the demo
 
-First, download and install flamy [as explained here](Setup Guide), and make sure `FLAMY_HOME` is correctly set.
+First, download and install flamy [as explained here](Setup%20Guide), and make sure `FLAMY_HOME` is correctly set.
 ```
 export FLAMY_HOME=<path/to/flamy/installation/dir>
 ```
