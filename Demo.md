@@ -188,7 +188,7 @@ Once all our queries are valid, there is only one thing left to do: run them!
 #### run
 
 Let us run the following command
-![04_dry_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/04_dry_run.gif)
+[![04_dry_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/04_dry_run.gif)](https://asciinema.org/a/n2KQG0zd2ZkMBS7PsX2c2WY0e)
 
 Since we haven't configured flamy for accessing a remote Hive database, the only thing we can
 do for now is performing a local dry-run.
@@ -214,7 +214,7 @@ configuration parameter.
 
 You can try changing this value either by editing the `VARIABLES.properties` file, or simply with the `--variables` option, 
 as in the following command:
-![05_dry_run_2](https://github.com/flaminem/flamy-demo/raw/master/gifs/05_dry_run_2.gif)
+[![05_dry_run_2](https://github.com/flaminem/flamy-demo/raw/master/gifs/05_dry_run_2.gif)](https://asciinema.org/a/nXt7mzQ9X84x5ioy8477rYAcD)
 
 Beware that this option should be given before the main `run` command.
 Every variable used in a POPULATE should have a default value in the VARIABLES file, to allow flamy performing checks.
@@ -256,12 +256,12 @@ point to the absolute location of the `warehouse/` folder.
 
 We now have a remote environment, which we will be able to query using the `--on` option:
 
-![06_show_tables_empty_local](https://github.com/flaminem/flamy-demo/raw/master/gifs/06_show_tables_empty_local.gif)
+[![06_show_tables_empty_local](https://github.com/flaminem/flamy-demo/raw/master/gifs/06_show_tables_empty_local.gif)](https://asciinema.org/a/H7uC2siZNiXhtjwC3V3bd3xBE)
 
 As you can see, this new environment is empty for now.
 
 We can use the `push` command to create all the schemas on the local environment:
-![07_push_schemas](https://github.com/flaminem/flamy-demo/raw/master/gifs/07_push_schemas.gif)
+[![07_push_schemas](https://github.com/flaminem/flamy-demo/raw/master/gifs/07_push_schemas.gif)](https://asciinema.org/a/hRaU1Z9p7RlEvXL76ioMAgMAG)
 
 `push` can be used to create schemas and tables on the remote environment.
 It will only create schemas and tables that do not already exists.
@@ -269,7 +269,7 @@ You can also use the `diff` commands to see the difference between your model an
 Of course, you can specify the name of the schemas or tables that you want to interact with.
 
 Let us push the tables on the local environment :
-![08_push_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/08_push_tables.gif)
+[![08_push_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/08_push_tables.gif)](https://asciinema.org/a/wWDCUPxZLesQuGqM2tSR3dkcA)
 
 #### describe/repair
 
@@ -296,13 +296,13 @@ If you are familiar with Hive, you know that this is because the partition metad
 We can do this with the `repair` command, that will run the command `MSCK REPAIR TABLE` on the required table.
 We can also use the command `describe partitions` to check that the partitions are now created.
 
-![09_repair_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/09_repair_tables.gif)
+[![09_repair_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/09_repair_tables.gif)](https://asciinema.org/a/bXyhqjUsflREnQ4VafvDkTOUq)
 
 ### run (again!)
 
 
 Let us now run our first real Hive queries with flamy:
-![10_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/10_run.gif)
+[![10_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/10_run.gif)](https://asciinema.org/a/qel0wqJ5t4drKsU9JS1ymajXZ)
 
 
 This query shall will take a few minutes, while this run we will take a quick look at our pipeline.
