@@ -10,7 +10,7 @@ First, download and install flamy [as explained here](Setup%20Guide), and make s
 export FLAMY_HOME=<path/to/flamy/installation/dir>
 ```
 
-Once ready, checkout [this repository](https://github.com/flaminem/flamy-demo)
+Once ready, checkout [this repository](https://github.com/flaminem/flamy-demo):
 ```
 git clone git@github.com:flaminem/flamy_demo.git
 cd flamy_demo
@@ -21,25 +21,13 @@ start the demo:
 ./demo.sh
 ```
 
-and type a your first flamy command:
+and type your first flamy command:
 ```
 show tables
 ```
 
 You should obtain the following result:
-```
-Found 7 tables in 3 schemas :
-    - facts (1) : 
-        - http_status
-    - nasa_access (4) : 
-        - daily_logs
-        - daily_url_error_rates
-        - daily_urls
-        - daily_urls_with_error
-    - nasa_access_import (2) : 
-        - daily_logs
-        - raw_data
-```
+![01_show_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/01_show_tables.gif)
 
 ### Part 1. Local commands 
 
