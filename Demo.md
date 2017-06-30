@@ -311,8 +311,8 @@ The goal here was to create a simple data pipeline, taking 2 months of gzip raw 
 into SQL tables where we could monitor the error rates per url and per day for this server. 
 
 Let us look at the graph again:
-<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph light" width="400"/> 
 
+<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph light" width="300"/> 
 
 As you can see, the first table `nasa_access_import.raw_data` is partitioned by month to ingest the two gzipped raw files,
 while the rest of the tables are partitioned by day. For this reason the POPULATE action for `nasa_access_import.daily_logs`
