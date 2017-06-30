@@ -115,7 +115,7 @@ graphs printed at :
 Normally, a new window should automatically open and show you these images
 (You should be able to see the second one by pressing the right arrow):
 
-<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph.png" alt="NASA graph light" width="300"/> 
+<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph.png" alt="NASA graph light"/> 
 
 If not, you can also try right-clicking or ctrl-clicking on the url (fi<span>le://</span>/.../graph%20.png) displayed by the shell to open the file.
 
