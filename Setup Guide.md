@@ -1,37 +1,52 @@
 **[HOME](Home)** > **[Setup Guide](Setup%20Guide)**
 
+To install flamy, you can either download a pre-packaged version or build it from source.
+
 ## Dependencies
 
 Flamy requires the program [`dot`](http://www.graphviz.org/) to be able to print table dependency graphs.  
-It also requires [`sbt`](http://www.scala-sbt.org/) to compile.
 
 #### Debian-based
 
-```bash
-apt-get install graphviz libgraphviz-dev sbt
+```
+apt-get install graphviz libgraphviz-dev
 ```
 
 #### Mac OS X
 
 Install brew if not already installed
-```bash
+```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" < /dev/null 2> /dev/null
 ```
 
 Install graphviz
-```bash
-brew install graphviz sbt
+```
+brew install graphviz
 ```
 
-## Compilation
+### Download a pre-packaged version :
+
+Download and untar the .tgz from this url:
+```
+https://oss.sonatype.org/service/local/artifact/maven/content?r=snapshots&g=com.flaminem&a=flamy&p=tgz&v=LATEST
+```
+
+*You still need to install the program `dot` as explained above to be able to display graphs.*
+
+## or Build from source
+
+Compilation requires [`sbt`](http://www.scala-sbt.org/) to compile.
 
 ```
+git clone git@github.com:flaminem/flamy.git
+cd flamy
 sbt clean stage
 ```
 
 The packaging directory will be found at `target/universal/stage`,  with the executable at `target/universal/stage/bin/flamy`
-and the configuration file at `target/universal/stage/conf/flamy.properties`
-
+and the configuration file at `target/universal/stage/conf/flamy.properties` 
+but bear in mind that recompiling the project will regenerate the `target/universal/stage/` folder.
+You can use the `--config-file` to point the configuration file to an alternate location.
 
 ### Starting a shell
 
