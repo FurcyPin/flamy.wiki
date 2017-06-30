@@ -27,7 +27,7 @@ show tables
 ```
 
 You should obtain the following result:
-![01_show_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/01_show_tables.gif)
+[![01_show_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/01_show_tables.gif)](https://asciinema.org/a/k2kMQOBx3PI7U0h2OQSKFjjP5)
 
 ### Part 1. Local commands 
 
@@ -152,7 +152,7 @@ The first reflex to acquire once you start using flamy is to always use the chec
 In a way, it is like compiling your SQL code.
 
 Let us try it:
-![02_check_quick](https://github.com/flaminem/flamy-demo/raw/master/gifs/02_check_quick.gif)
+[![02_check_quick](https://github.com/flaminem/flamy-demo/raw/master/gifs/02_check_quick.gif)](https://asciinema.org/a/xfBGK1LZ4rJ4Vu8xRm5LkO8N7)
 
 As you can see, we voluntarily left a typo in one of the POPULATE.hql files.
 This one is easy to solve, it is simply a comma that should not be there before the FROM.
@@ -169,7 +169,7 @@ The validation was made to be as close as possible as Hive's, but there might be
 for instance, flamy will complain if you insert two columns with the same alias into a table while Hive will not. 
 
 Now that the quick check is valid, let us try the long check:
-![03_check_long](https://github.com/flaminem/flamy-demo/raw/master/gifs/03_check_long.gif)
+[![03_check_long](https://github.com/flaminem/flamy-demo/raw/master/gifs/03_check_long.gif)](https://asciinema.org/a/If488WHAlcgkxlbLEXBESXIeO)
 
 As you can see, the long check takes longer and found another error.
 Basically, what the long check does is performing a quick check first, 
