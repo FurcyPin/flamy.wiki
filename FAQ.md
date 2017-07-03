@@ -5,14 +5,14 @@ that are useful to learn when using flamy.
 
 Don't hesitate to come back to this page often to refresh you memory or learn new things.
 
-# Frequently Asked Questions
+## Frequently Asked Questions
 
-Be the first to ask a question! https://groups.google.com/forum/#!forum/flamy
+Be the first to ask a question! https://groups.google.com/forum/#!forum/flamy  
 *(But before you do, please make sure this section doesn't already answer it)*
 
-# Did you know
+## Did you know
 
-## Folder architecture:
+### Folder architecture:
 
 When flamy scans the model folder, it looks recursively for folders ending in `.db`
 This means that you can regroup your schemas in subfolders if you want.
@@ -41,13 +41,13 @@ model
 The configuration `flamy.model.dir.paths` allows you to specify multiple folders, if you want to separate your projects even more.
 
 
-## Schema properties
+### Schema properties
 
 If you want to create a schema with specific properties (location, comment), you can
 add a `CREATE_SCHEMA.hql` inside the schema (.db) folder, which will contain the CREATE statement of your schema. 
 Flamy will safely ignore the location when dry-running localy.
 
-## What about views ?
+### What about views ?
 
 Flamy supports views. To create a view with flamy, all you have to do is to write a `VIEW.hql` 
 statement with the CREATE VIEW statement instead of the `CREATE.hql`.
@@ -55,7 +55,7 @@ statement with the CREATE VIEW statement instead of the `CREATE.hql`.
 Views are treated has table when possible, which means that the `show tables`, `describe tables` command will correctly list them,
 and the `push tables` command will correctly push them, in the right order.
 
-## Multiple POPULATEs on the same table?
+### Multiple POPULATEs on the same table?
 
 Flamy allows you to write multiple queries separated by semicolon (;) in the same `POPULATE.hql`,
 in such case, the queries will always be run together and sequentially. 
@@ -66,13 +66,13 @@ For instance a common pattern in Hive for a table aggregating data from two sour
 In such case you could write a `POPULATE_sourceA.hql` and a `POPULATE_sourceB.hql` file to keep the two logics separated
 and be able to execute both queries in parallel.
 
-## Hidden files
+### Hidden files
 
 Files and folder prefixed with a dot `.` or an underscore `_` will be ignore by flamy.
 This follows the same convention as HDFS, and is especially useful when you are developping something
 that is not fully ready yet, but you still want flamy to validate everything.
 
-## Presets files
+### Presets files
 
 For any environment `myEnv` you have configured (including the 'model' environment), 
 you can set the configuration parameter `flamy.env.**myEnv**.hive.presets.path` 
@@ -85,7 +85,7 @@ SET hive.exec.dynamic.partition.mode = nonstrict ;
 ```
 This file is also required to handle custom UDFs, as explained in the next paragraph.
 
-## Custom UDFs
+### Custom UDFs
 
 One of Hive's main advantages is that it is quite easy to create and use custom UDFs.
 If you have custom UDFs, when using the `check long` or the `run --dry` command locally, 
