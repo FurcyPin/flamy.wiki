@@ -38,7 +38,9 @@ point to the absolute location of the `warehouse/` folder.
 ### diff/push
 
 We now have a remote environment, which we will be able to query using the `--on` option:
-```show tables --on local```
+```
+show tables --on local
+```
 [![06_show_tables_empty_local](https://github.com/flaminem/flamy-demo/raw/master/gifs/06_show_tables_empty_local.gif)](https://asciinema.org/a/H7uC2siZNiXhtjwC3V3bd3xBE)
 *(you can click the image to get a better-quality video)*
 
