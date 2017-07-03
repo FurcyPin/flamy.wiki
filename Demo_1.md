@@ -211,5 +211,5 @@ Thanks to this, refactoring a Hive worflow, by renaming a table or a column for 
 Finally, we saw how flamy is able to execute the query workflow in dry-run mode: this will help us in the next
 part of this tutorial, where we will run queries against a real (sandbox) Hive environment:
 
-## go to [Part 2](Demo_2)
+## go to [Part 2](Demo%20Part%202)
 

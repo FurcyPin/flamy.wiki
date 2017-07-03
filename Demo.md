@@ -33,4 +33,4 @@ You should obtain the following result:
 Once you are ready, we will start running some offline commands (no Hive cluster required) 
 in the first part of this tutorial: 
 
-## go to [Part 1](Demo_1)
+## go to [Part 1](Demo%20Part%201)
