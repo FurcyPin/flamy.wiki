@@ -126,8 +126,8 @@ In a way, it is like compiling your SQL code.
 
 Let us try it:
 ```check quick```
-[![02_check_quick](https://github.com/flaminem/flamy-demo/raw/master/gifs/02_check_quick.gif)](https://asciinema.org/a/xfBGK1LZ4rJ4Vu8xRm5LkO8N7)
 *(you can click the image to get a video with better resolution)*
+[![02_check_quick](https://github.com/flaminem/flamy-demo/raw/master/gifs/02_check_quick.gif)](https://asciinema.org/a/xfBGK1LZ4rJ4Vu8xRm5LkO8N7)
 
 As you can see, we voluntarily left a typo in one of the POPULATE.hql files.
 This one is easy to solve, it is simply a comma that should not be there before the FROM.
@@ -145,8 +145,8 @@ for instance, flamy will complain if you insert two columns with the same alias 
 
 Now that the quick check is valid, let us try the long check:
 ```check long```
-[![03_check_long](https://github.com/flaminem/flamy-demo/raw/master/gifs/03_check_long.gif)](https://asciinema.org/a/If488WHAlcgkxlbLEXBESXIeO)
 *(you can click the image to get a video with better resolution)*
+[![03_check_long](https://github.com/flaminem/flamy-demo/raw/master/gifs/03_check_long.gif)](https://asciinema.org/a/If488WHAlcgkxlbLEXBESXIeO)
 
 As you can see, the long check takes longer and found another error.
 Basically, what the long check does is performing a quick check first, 
@@ -166,8 +166,8 @@ Once all our queries are valid, there is only one thing left to do: run them!
 
 Let us run the following command:
 ```run --dry --from nasa_access.daily_logs --to nasa_access.daily_url_error_rates```
-[![04_dry_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/04_dry_run.gif)](https://asciinema.org/a/n2KQG0zd2ZkMBS7PsX2c2WY0e)
 *(you can click the image to get a video with better resolution)*
+[![04_dry_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/04_dry_run.gif)](https://asciinema.org/a/n2KQG0zd2ZkMBS7PsX2c2WY0e)
 
 Since we haven't configured flamy for accessing a remote Hive database, the only thing we can
 do for now is performing a local dry-run.
@@ -194,8 +194,9 @@ configuration parameter.
 You can try changing this value either by editing the `VARIABLES.properties` file, or simply with the `--variables` option, 
 as in the following command:
 ```run --dry --from nasa_access.daily_logs --to nasa_access.daily_url_error_rates```
-[![05_dry_run_2](https://github.com/flaminem/flamy-demo/raw/master/gifs/05_dry_run_2.gif)](https://asciinema.org/a/nXt7mzQ9X84x5ioy8477rYAcD)
 *(you can click the image to get a video with better resolution)*
+[![05_dry_run_2](https://github.com/flaminem/flamy-demo/raw/master/gifs/05_dry_run_2.gif)](https://asciinema.org/a/nXt7mzQ9X84x5ioy8477rYAcD)
+
 
 Beware that this option should be given before the main `run` command.
 Every variable used in a POPULATE should have a default value in the VARIABLES file, to allow flamy performing checks.

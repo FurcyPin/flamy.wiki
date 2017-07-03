@@ -27,7 +27,10 @@ show tables
 ```
 
 You should obtain the following result:
+*(you can click the image to get a video with better resolution)*
 [![01_show_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/01_show_tables.gif)](https://asciinema.org/a/k2kMQOBx3PI7U0h2OQSKFjjP5)
 
 Once you are ready, we will start running some offline commands (no Hive cluster required) 
-in the first part of this tutorial: [Part 1](Demo_1)
+in the first part of this tutorial: 
+
+## go to [Part 1](Demo_1)
