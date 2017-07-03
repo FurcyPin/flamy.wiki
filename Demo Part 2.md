@@ -1,6 +1,6 @@
 **[HOME](Home)** > **[Demo](Demo)** > **[Part 2](Demo_2)**
 
-Following [Part 1](Demo) of this tutorial, we will now run a few commands against a local sandbox environment.
+Following [Part 1](Demo%20Part%201) of this tutorial, we will now run a few commands against a local sandbox environment.
 This will require some setup from your part, which will be as easy as running a docker container.
 
 ## Part 2. Remote commands 
