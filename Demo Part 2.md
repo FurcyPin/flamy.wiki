@@ -154,8 +154,9 @@ You can learn more about it here.
 Congratulations, you have completed this tutorial and are now free to try flamy for yourself.
 From here, you can :
 
+- Try writing new queries on this example, run and validate them with flamy
 - Try to plug flamy to your own Hive cluster (see the Configuration page)
-- Go to the FAQ + Did You Know ? section to learn a few more tricks
+- Go to the FAQ + Did You Know pages ? section to learn a few more tricks
 - Spread the word and star flamy's repo :-)
 
 
