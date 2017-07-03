@@ -1,6 +1,6 @@
 **[HOME](Home)** > **[Demo](Demo)** > **[Part 1](Demo_1)**
 
-Following [Part 0.](Demo) of this tutorial, we will now run a few offline commands.
+Following [Part 0](Demo) of this tutorial, we will now run a few offline commands.
 
 ## Part 1. Local commands 
 
