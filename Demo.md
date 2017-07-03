@@ -5,12 +5,12 @@ and show how we can use Hive, Spark and Flamy to build a small ETL pipeline.
 
 ### Part 0. Starting the demo
 
-First, download and install flamy (as explained here)[Setup Guide], and make sure `FLAMY_HOME` is correctly set.
+First, download and install flamy [as explained here](Setup%20Guide), and make sure `FLAMY_HOME` is correctly set.
 ```
 export FLAMY_HOME=<path/to/flamy/installation/dir>
 ```
 
-Once ready, checkout this repository
+Once ready, checkout [this repository](https://github.com/flaminem/flamy-demo):
 ```
 git clone git@github.com:flaminem/flamy_demo.git
 cd flamy_demo
@@ -21,25 +21,13 @@ start the demo:
 ./demo.sh
 ```
 
-and type a your first flamy command:
+and type your first flamy command:
 ```
 show tables
 ```
 
 You should obtain the following result:
-```
-Found 7 tables in 3 schemas :
-    - facts (1) : 
-        - http_status
-    - nasa_access (4) : 
-        - daily_logs
-        - daily_url_error_rates
-        - daily_urls
-        - daily_urls_with_error
-    - nasa_access_import (2) : 
-        - daily_logs
-        - raw_data
-```
+[![01_show_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/01_show_tables.gif)](https://asciinema.org/a/k2kMQOBx3PI7U0h2OQSKFjjP5)
 
 ### Part 1. Local commands 
 
@@ -114,8 +102,8 @@ graphs printed at :
 
 Normally, a new window should automatically open and show you these images
 (You should be able to see the second one by pressing the right arrow):
-<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20_light.png" alt="NASA graph light" width="300"/> 
-<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph" width="400"/>
+
+<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph.png" alt="NASA graph light"/> 
 
 If not, you can also try right-clicking or ctrl-clicking on the url (fi<span>le://</span>/.../graph%20.png) displayed by the shell to open the file.
 
@@ -164,31 +152,7 @@ The first reflex to acquire once you start using flamy is to always use the chec
 In a way, it is like compiling your SQL code.
 
 Let us try it:
-
-```
-check quick
-INFO: Files analyzed: 12    Failures: 0
-ok: file:///home/user/flamy-demo/model/nasa/facts.db/http_status/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/raw_data/CREATE.hql
-not ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/POPULATE.hql
-Error found in table nasa_access.daily_logs `nasa_access.daily_logs` :
-  line 14:0 cannot recognize input near 'FROM' 'nasa_access_import' '.' in selection target
--     L.line,
->>> FROM nasa_access_import.daily_logs L
--   LEFT JOIN facts.http_status H
-    Logs available at : file:///tmp/flamy-user/2017-06-23_14.37.13_13951@user/logs/nasa_access.db/daily_logs/POPULATE.hql.err
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/POPULATE.hql
-INFO: Files analyzed: 12    Failures: 1
-ERROR: Interrupting command, some file were not validated.
-```
+[![02_check_quick](https://github.com/flaminem/flamy-demo/raw/master/gifs/02_check_quick.gif)](https://asciinema.org/a/xfBGK1LZ4rJ4Vu8xRm5LkO8N7)
 
 As you can see, we voluntarily left a typo in one of the POPULATE.hql files.
 This one is easy to solve, it is simply a comma that should not be there before the FROM.
@@ -205,48 +169,7 @@ The validation was made to be as close as possible as Hive's, but there might be
 for instance, flamy will complain if you insert two columns with the same alias into a table while Hive will not. 
 
 Now that the quick check is valid, let us try the long check:
-```
-flamy> check long
-INFO: Files analyzed: 12    Failures: 0
-ok: file:///home/user/flamy-demo/model/nasa/facts.db/http_status/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/raw_data/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/POPULATE.hql
-INFO: Files analyzed: 12    Failures: 0
-Running presets: model/model_PRESETS.hql
-ok: file:///home/user/flamy-demo/model/model_PRESETS.hql
-Creating schemas and tables ...
-ok: file:///home/user/flamy-demo/model/nasa/facts.db
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/raw_data/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/facts.db/http_status/CREATE.hql
-INFO: Files ran: 11    Failures: 0
-INFO: Running Populates ...
-Running presets: model/model_PRESETS.hql
-ok: file:///home/user/flamy-demo/model/model_PRESETS.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/POPULATE.hql
-not ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/POPULATE.hql
-FAILED: SemanticException [Error 10025]: Line 4:2 Expression not in GROUP BY key 'file_extension'
-    Logs available at : file:///tmp/flamy-user/2017-06-23_14.38.46_13951@user/logs/nasa_access.db/daily_urls/POPULATE.hql.err
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/POPULATE.hql
-INFO: Files ran: 6    Failures: 1
-```
+[![03_check_long](https://github.com/flaminem/flamy-demo/raw/master/gifs/03_check_long.gif)](https://asciinema.org/a/If488WHAlcgkxlbLEXBESXIeO)
 
 As you can see, the long check takes longer and found another error.
 Basically, what the long check does is performing a quick check first, 
@@ -265,47 +188,7 @@ Once all our queries are valid, there is only one thing left to do: run them!
 #### run
 
 Let us run the following command
-
-```
-flamy> run --dry --from nasa_access.daily_logs --to nasa_access.daily_url_error_rates
-INFO: Files analyzed: 12    Failures: 0
-ok: file:///home/user/flamy-demo/model/nasa/facts.db/http_status/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/POPULATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/POPULATE.hql
-INFO: Files analyzed: 10    Failures: 0
-Running presets: model/model_PRESETS.hql
-ok: file:///home/user/flamy-demo/model/model_PRESETS.hql
-Preparing environment ... 
-ok: file:///home/user/flamy-demo/model/nasa/facts.db
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_url_error_rates/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access.db/daily_urls_with_error/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/CREATE.hql
-ok: file:///home/user/flamy-demo/model/nasa/facts.db/http_status/CREATE.hql
-INFO: Files ran: 10    Failures: 0
-... environment prepared.
-nasa_access.daily_logs : {DAY -> "1995-08-08"}                                                                                                                                                        
-Success:  (0 seconds)                                                                                                                                                                                 
-                                                                                                                                                                                                      
-nasa_access.daily_urls : {DAY -> "1995-08-08"}                                                                                                                                                        
-Success:  (0 seconds)                                                                                                                                                                                 
-                                                                                                                                                                                                      
-nasa_access.daily_urls_with_error : {DAY -> "1995-08-08"}                                                                                                                                             
-Success:  (0 seconds)                                                                                                                                                                                 
-                                                                                                                                                                                                      
-nasa_access.daily_url_error_rates : {DAY -> "1995-08-08"}                                                                                                                                             
-Success:  (0 seconds)                                                                                                                                                                                 
-```
+[![04_dry_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/04_dry_run.gif)](https://asciinema.org/a/n2KQG0zd2ZkMBS7PsX2c2WY0e)
 
 Since we haven't configured flamy for accessing a remote Hive database, the only thing we can
 do for now is performing a local dry-run.
@@ -331,24 +214,7 @@ configuration parameter.
 
 You can try changing this value either by editing the `VARIABLES.properties` file, or simply with the `--variables` option, 
 as in the following command:
-
-```
-flamy> --variables 'DAY="1995-08-09"' run --dry --from nasa_access.daily_logs --to nasa_access.daily_url_error_rates
-
-[...]
-
-... environment prepared.
-nasa_access.daily_logs : {DAY -> "1995-08-09"}                                                                                                                                                        
-Success:  (0 seconds)                                                                                                                                                                                 
-                                                                                                                                                                                                      
-nasa_access.daily_urls : {DAY -> "1995-08-09"}                                                                                                                                                        
-Success:  (0 seconds)                                                                                                                                                                                 
-                                                                                                                                                                                                      
-nasa_access.daily_urls_with_error : {DAY -> "1995-08-09"}                                                                                                                                             
-Success:  (0 seconds)                                                                                                                                                                                 
-                                                                                                                                                                                                      
-nasa_access.daily_url_error_rates : {DAY -> "1995-08-09"}                                                                                                                                             
-Success:  (0 seconds)  ```
+[![05_dry_run_2](https://github.com/flaminem/flamy-demo/raw/master/gifs/05_dry_run_2.gif)](https://asciinema.org/a/nXt7mzQ9X84x5ioy8477rYAcD)
 
 Beware that this option should be given before the main `run` command.
 Every variable used in a POPULATE should have a default value in the VARIABLES file, to allow flamy performing checks.
@@ -390,35 +256,24 @@ point to the absolute location of the `warehouse/` folder.
 
 We now have a remote environment, which we will be able to query using the `--on` option:
 
-```
-show tables --on local
-```
+[![06_show_tables_empty_local](https://github.com/flaminem/flamy-demo/raw/master/gifs/06_show_tables_empty_local.gif)](https://asciinema.org/a/H7uC2siZNiXhtjwC3V3bd3xBE)
+
 As you can see, this new environment is empty for now.
 
 We can use the `push` command to create all the schemas on the local environment:
-```
-show schemas --on local
-push schemas --on local
-show schemas --on local
-```
+[![07_push_schemas](https://github.com/flaminem/flamy-demo/raw/master/gifs/07_push_schemas.gif)](https://asciinema.org/a/hRaU1Z9p7RlEvXL76ioMAgMAG)
+
 `push` can be used to create schemas and tables on the remote environment.
 It will only create schemas and tables that do not already exists.
 You can also use the `diff` commands to see the difference between your model and the remote environment.
 Of course, you can specify the name of the schemas or tables that you want to interact with.
 
 Let us push the tables on the local environment :
-```
-diff tables --on local
-push tables --on local nasa_access_import facts.http_status
-diff tables --on local
-push tables --on local 
-diff tables --on local
-```
+[![08_push_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/08_push_tables.gif)](https://asciinema.org/a/wWDCUPxZLesQuGqM2tSR3dkcA)
 
 #### describe/repair
 
 Now that the tables are created, we can fetch some information about them.
-
 ```
 describe tables --on local
 +-----------------------------------+----------------+------+-----------+---------------------+----------+
@@ -441,37 +296,14 @@ If you are familiar with Hive, you know that this is because the partition metad
 We can do this with the `repair` command, that will run the command `MSCK REPAIR TABLE` on the required table.
 We can also use the command `describe partitions` to check that the partitions are now created.
 
-
-```
-describe partitions --on local nasa_access_import.raw_data
-repair tables --on local nasa_access_import.raw_data
-describe partitions --on local nasa_access_import.raw_data
-```
-
+[![09_repair_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/09_repair_tables.gif)](https://asciinema.org/a/bXyhqjUsflREnQ4VafvDkTOUq)
 
 ### run (again!)
 
 
 Let us now run our first real Hive queries with flamy:
+[![10_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/10_run.gif)](https://asciinema.org/a/qel0wqJ5t4drKsU9JS1ymajXZ)
 
-```
-flamy> run --on local nasa_access_import.daily_logs 
-INFO: Files analyzed: 12    Failures: 0
-ok: file:///home/fpin/Travail/flaminem/git/flamy/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/CREATE.hql
-ok: file:///home/fpin/Travail/flaminem/git/flamy/flamy-demo/model/nasa/nasa_access_import.db/raw_data/CREATE.hql
-ok: file:///home/fpin/Travail/flaminem/git/flamy/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/POPULATE.hql
-INFO: Files analyzed: 3    Failures: 0
-Running presets: model/model_PRESETS.hql
-ok: file:///home/fpin/Travail/flaminem/git/flamy/flamy-demo/model/model_PRESETS.hql
-Preparing environment ... 
-ok: file:///home/fpin/Travail/flaminem/git/flamy/flamy-demo/model/nasa/nasa_access_import.db
-ok: file:///home/fpin/Travail/flaminem/git/flamy/flamy-demo/model/nasa/nasa_access_import.db/raw_data/CREATE.hql
-ok: file:///home/fpin/Travail/flaminem/git/flamy/flamy-demo/model/nasa/nasa_access_import.db/daily_logs/CREATE.hql
-INFO: Files ran: 4    Failures: 0
-... environment prepared.
-nasa_access_import.daily_logs : {}                                                                                                                            
-Success:  (265 seconds)                                                                                                                                       
-```
 
 This query shall will take a few minutes, while this run we will take a quick look at our pipeline.
 
@@ -480,7 +312,7 @@ into SQL tables where we could monitor the error rates per url and per day for t
 
 Let us look at the graph again:
 
-<img src="http://gitlab.dev.dataminem.net/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph" width="400"/>
+<img src="https://github.com/flaminem/flamy-demo/raw/master/images/graph%20.png" alt="NASA graph light" width="300"/> 
 
 As you can see, the first table `nasa_access_import.raw_data` is partitioned by month to ingest the two gzipped raw files,
 while the rest of the tables are partitioned by day. For this reason the POPULATE action for `nasa_access_import.daily_logs`
