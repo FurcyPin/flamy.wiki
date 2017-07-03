@@ -42,7 +42,7 @@ We now have a remote environment, which we will be able to query using the `--on
 show tables --on local
 ```
 [![06_show_tables_empty_local](https://github.com/flaminem/flamy-demo/raw/master/gifs/06_show_tables_empty_local.gif)](https://asciinema.org/a/H7uC2siZNiXhtjwC3V3bd3xBE)
-*(you can click the image to get a better-quality video)*
+*(you can click the image to get a video of better resolution)*
 
 As you can see, this new environment is empty for now.
 
@@ -52,7 +52,7 @@ show schemas --on local
 push schemas --on local
 ```
 [![07_push_schemas](https://github.com/flaminem/flamy-demo/raw/master/gifs/07_push_schemas.gif)](https://asciinema.org/a/hRaU1Z9p7RlEvXL76ioMAgMAG)
-*(you can click the image to get a better-quality video)*
+*(you can click the image to get a video of better resolution)*
 
 `push` can be used to create schemas and tables on the remote environment.
 It will only create schemas and tables that do not already exists.
@@ -68,7 +68,7 @@ push tables --on local
 diff tables --on local
 ```
 [![08_push_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/08_push_tables.gif)](https://asciinema.org/a/wWDCUPxZLesQuGqM2tSR3dkcA)
-*(you can click the image to get a better-quality video)*
+*(you can click the image to get a video of better resolution)*
 
 As you can see, the first `push` command uses arguments and will only push the table `facts.http_status` and all the
 tables in `nasa_access_import`. The second `push`, without argument, will push all the remaining tables.
@@ -80,7 +80,7 @@ Now that the tables are created, we can fetch some information about them.
 describe tables --on local
 ```
 [![11_describe_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/11_describe_tables.gif)](https://asciinema.org/a/8i2TOOjFV8LElVq1qKViG6lyd)
-*(you can click the image to get a better-quality video)*
+*(you can click the image to get a video of better resolution)*
 
 As you can see, the two input tables `facts.http_status` and `nasa_access_import.raw_data` are TEXTFILE,
 but the latter doesn't seem to contain any data yet.
@@ -95,7 +95,7 @@ repair tables --on local nasa_access_import.raw_data
 describe partitions --on local nasa_access_import.raw_data
 ```
 [![09_repair_tables](https://github.com/flaminem/flamy-demo/raw/master/gifs/09_repair_tables.gif)](https://asciinema.org/a/bXyhqjUsflREnQ4VafvDkTOUq)
-*(you can click the image to get a better-quality video)*
+*(you can click the image to get a video of better resolution)*
 
 As you can see, once the `repair tables` command has run, two new partitions have been added to the table `nasa_access_import.raw_data`
 
@@ -132,7 +132,7 @@ describe partitions --on local nasa_access
 describe partitions --on local nasa_access
 ```
 [![10_run](https://github.com/flaminem/flamy-demo/raw/master/gifs/10_run.gif)](https://asciinema.org/a/qel0wqJ5t4drKsU9JS1ymajXZ)
-*(you can click the image to get a better-quality video)*
+*(you can click the image to get a video of better resolution)*
 
 Once we have done that, in a real use case, the only thing to do left would be to schedule a job to
 run the command `flamy --variables "DAY='$(date +%F)'" run nasa_access` every day (sort of).
