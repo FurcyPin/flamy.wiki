@@ -100,4 +100,28 @@ This is how to proceed:
 CREATE TEMPORARY FUNCTION my_function AS "com.example.hive.udf.GenericUDFMyFunction" ;
 ```
 
+### What about non-Hive (e.g. Spark) jobs ?
+
+We all agree that SQL is great at performing some tasks, and very poor at others,
+which is why our most complex jobs in our workflow are done with pure-Scala Spark jobs.
+To handle these Spark dependencies between two tables, add a file called `META.properties`
+in the destination table folder and indicate the name of the source tables of your spark job like this:
+```
+dependencies = schema.source_table_1, schema.source_table_2
+```
+When displaying the dependency graph with `show graph`, flamy will now add blue arrows in the graph
+to represent these external dependencies.
+
+Unfortunately, for now, flamy is not capable of handling Spark job, and we usually used a regular scheduler
+to populate all the tables required by the spark job with one `flamy run` command, then started 
+the spark job, and finally populated all the tables downstream with another `flamy run` command.
+
+Better handling for Spark jobs is part of the new features we would like to develop, although we now that
+since Spark is much more permissive than the SQL syntax, some features, like the automatic dependency discovery
+or the dry-run will be difficult to extend to Spark.
+
+For jobs at the interface between the Hive cluster and other services, we used our regular scheduler, and flamy was no help here. 
+However some of its feature like the graph and the dry-run could be a source of inspiration for designing similar features in a scheduler.
+
+
 
