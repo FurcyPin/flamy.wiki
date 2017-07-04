@@ -1,163 +1,79 @@
 **[HOME](Home)** > **[Configuring Flamy](Configuring%20Flamy)**
 
-You can check your configuration with the command `flamy config [--on ENV]`
+Flamy looks for its configuration file at `$FLAMY_HOME/conf/flamy.properties`.
+This location can be overriden when starting `flamy` with the `-config-file` option.
 
+To get started configuring flamy, we recommend to rename the file [`$FLAMY_HOME/conf/flamy.properties.template`](https://github.com/flaminem/flamy/blob/master/conf/flamy.properties.template)
+to `$FLAMY_HOME/conf/flamy.properties` and start editing it.
+
+Despite the file extension, flamy's configuration uses the [HOCON](https://github.com/typesafehub/config/blob/master/HOCON.md) syntax,
+which is a superset of both the JSON syntax and the Java properties syntax ([almost](https://github.com/typesafehub/config/blob/master/HOCON.md#java-properties-mapping)). 
+It means you can write the properties either like a regular java.properties file, or choose any level of nesting for your parameters.
+
+For troobleshooting, you can check your configuration with the command `flamy config [--on ENV]`
 This will display all the values that are active in your configuration for the specified environment.
 
+###Global properties
+`flamy.model.dir.paths` List\[String]    
+*Space-separated list of folder paths where flamy will look for the SQL files of your model.*
 
-<table>
-<colgroup>
-  <col span="1" style="width: 90%;">
-  <col span="1" style="width: 10%;">
-  <col span="1" style="width: 10%;">
-  <col span="1" style="width: 10%;">
-</colgroup>
-<thead>
-<tr>
-<th>Property Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>flamy.run.dir.path</td>
-<td>String</td>
-<td>/tmp/flamy-user</td>
-<td>Set the directory in which all the temporary outputs will be written. By default this is a temporary directory created in /tmp/flamy-$USER.</td>
-</tr>
-<tr>
-<td>flamy.run.dir.cleaning.delay</td>
-<td>Int</td>
-<td>24</td>
-<td>Set the number of hours for which all the run directories older than this time laps will be automatically removed. Automatic removal occurs during each flamy command startup.</td>
-</tr>
-<tr>
-<td>flamy.regen.use.legacy</td>
-<td>Boolean</td>
-<td>false</td>
-<td>Use the old version of the regen</td>
-</tr>
-<tr>
-<td>flamy.io.dynamic.output</td>
-<td>Boolean</td>
-<td>true</td>
-<td>(experimental feature) The run and regen commands will use a dynamic output, instead of a static output. Only work with terminals supporting ANSI escape codes.</td>
-</tr>
-<tr>
-<td>flamy.io.use.hyperlinks</td>
-<td>Boolean</td>
-<td>true</td>
-<td>Every file path that flamy prints will be formatted as a url. In some shells, this allows CTRL+clicking the link to open the file.</td>
-</tr>
-<tr>
-<td>flamy.auto.open.command</td>
-<td>String</td>
-<td>xdg-open</td>
-<td>Some commands like 'show graph' generate a file and  automatically open it. Use this option to specify the command to use when opening the file,or set it to an empty string to disable the automatic opening of the files.</td>
-</tr>
-<tr>
-<td>flamy.auto.open.multi</td>
-<td>Boolean</td>
-<td>false</td>
-<td>In addition with auto.open.command, this boolean flag indicates if multiple files should be open simultaneously</td>
-</tr>
-<tr>
-<td>flamy.projects</td>
-<td>List[String]</td>
-<td>List()</td>
-<td>Comma-separated list of projects. Only necessary if multiple projects are configured.</td>
-</tr>
-<tr>
-<td>flamy.project</td>
-<td>Option[String]</td>
-<td>(none)</td>
-<td>Select the project you want to use here. Only necessary if multiple projects are configured.</td>
-</tr>
-<tr>
-<td>flamy.udf.classpath</td>
-<td>Option[String]</td>
-<td>(none)</td>
-<td>list of jar paths (separated with ':') where flamy will look for the custom Hive UDFs. Don't forget to also add them as CREATE TEMPORARY FUNCTION in the model's presets file.</td>
-</tr>
-<tr>
-<td>flamy.exec.parallelism</td>
-<td>Int</td>
-<td>5</td>
-<td>Controls the maximum number of jobs that flamy is allowed to run simultaneously.</td>
-</tr>
-<tr>
-<td>flamy.verbosity.level</td>
-<td>"DEBUG" | "INFO" | "WARN" | "ERROR" | "SILENT"</td>
-<td>INFO</td>
-<td>Controls the verbosity level of flamy.</td>
-</tr>
-<tr>
-<td>flamy.model.dir.paths</td>
-<td>List[String]</td>
-<td>(none)</td>
-<td>Space-separated list of folder paths where flamy will look for the SQL files of your model.</td>
-</tr>
-<tr>
-<td>flamy.variables.path</td>
-<td>Option[String]</td>
-<td>(none)</td>
-<td>Path to the file where the variables are defined</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hdfs.conf.dir</td>
-<td>String</td>
-<td>(none)</td>
-<td>The directory containing the configuration files for hadoop, like core-site.xml and hdfs-site.xml. If the specified path is relative, it will be expanded from the directory containing the flamy.properties file.</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.presets.path</td>
-<td>Option[String]</td>
-<td>(none)</td>
-<td>Path to the .hql presets file for this environment. These presets will be executed before every query run against this environment.</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.meta.fetcher.type</td>
-<td>"direct" | "client" | "default"</td>
-<td>default</td>
-<td>The implementation used to retreive metatada from Hive ('client' or 'direct').</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.metastore.uri</td>
-<td>String</td>
-<td>(none)</td>
-<td>Thrift URI of the Hive Metastore. Required in client mode of the meta.fetcher.</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.metastore.jdbc.uri</td>
-<td>String</td>
-<td>(none)</td>
-<td>JDBC URI of the Hive Metastore database. Required in direct mode of the meta.fetcher.</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.metastore.jdbc.user</td>
-<td>String</td>
-<td>flamy</td>
-<td>JDBC user to use when connecting to the Hive Metastore database. Required in direct mode of the meta.fetcher.</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.metastore.jdbc.password</td>
-<td>String</td>
-<td>flamyPassword</td>
-<td>JDBC password to use when connecting to the Hive Metastore database. Required in direct mode of the meta.fetcher.</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.server.uri</td>
-<td>String</td>
-<td>(none)</td>
-<td>URI of the Hive Server 2</td>
-</tr>
-<tr>
-<td>flamy.env.MyEnv.hive.server.login</td>
-<td>String</td>
-<td>user</td>
-<td>Login used to connect to the Hive Server 2</td>
-</tr>
-</tbody>
-</table>
+`flamy.variables.path` Option\[String]    
+*Path to the file where the variables are defined.*
+
+`flamy.udf.classpath` Option\[String]    
+*list of jar paths (separated with ':') where flamy will look for the custom Hive UDFs. Don't forget to also add them as CREATE TEMPORARY FUNCTION in the model's presets file.*
+
+`flamy.exec.parallelism` Int  (default: 5)  
+*Controls the maximum number of jobs that flamy is allowed to run simultaneously.*
+###Environment properties
+ These properties can be set for each environment you wan to configure. Just replace `<ENV>` by the name of the correct environment
+
+`flamy.env.<ENV>.hive.server.uri` String    
+*URI of the Hive Server 2.*
+
+`flamy.env.<ENV>.hive.server.login` String  (default: "user")  
+*Login used to connect to the Hive Server 2.*
+
+`flamy.env.<ENV>.hive.presets.path` Option\[String]    
+*Path to the .hql presets file for this environment. These presets will be executed before every query run against this environment.*
+
+`flamy.env.<ENV>.hive.meta.fetcher.type` "direct" \| "client" \| "default"  (default: "default")  
+*The implementation used to retreive metatada from Hive ('client' or 'direct').*
+
+`flamy.env.<ENV>.hive.metastore.uri` String    
+*Thrift URI of the Hive Metastore. Required in client mode of the meta.fetcher.*
+
+`flamy.env.<ENV>.hive.metastore.jdbc.uri` String    
+*JDBC URI of the Hive Metastore database. Required in direct mode of the meta.fetcher.*
+
+`flamy.env.<ENV>.hive.metastore.jdbc.user` String  (default: "flamy")  
+*JDBC user to use when connecting to the Hive Metastore database. Required in direct mode of the meta.fetcher.*
+
+`flamy.env.<ENV>.hive.metastore.jdbc.password` String  (default: "flamyPassword")  
+*JDBC password to use when connecting to the Hive Metastore database. Required in direct mode of the meta.fetcher.*
+###Other properties
+ These are additional, less used, properties.`flamy.run.dir.path` String  (default: "/tmp/flamy-user")  
+*Set the directory in which all the temporary outputs will be written. By default this is a temporary directory created in /tmp/flamy-$USER.*
+
+`flamy.run.dir.cleaning.delay` Int  (default: 24)  
+*Set the number of hours for which all the run directories older than this time laps will be automatically removed. Automatic removal occurs during each flamy command startup.*
+
+`flamy.regen.use.legacy` Boolean  (default: false)  
+*Use the old version of the regen*
+
+`flamy.io.dynamic.output` Boolean  (default: true)  
+*(experimental feature) The run and regen commands will use a dynamic output, instead of a static output. Only work with terminals supporting ANSI escape codes.*
+
+`flamy.io.use.hyperlinks` Boolean  (default: true)  
+*Every file path that flamy prints will be formatted as a url. In some shells, this allows CTRL+clicking the link to open the file.*
+
+`flamy.auto.open.command` String  
+(default: "xdg-open" on Linux, "open" on Mac OSX)  
+*Some commands like 'show graph' generate a file and  automatically open it. Use this option to specify the command to use when opening the file,or set it to an empty string to disable the automatic opening of the files.*
+
+`flamy.auto.open.multi` Boolean  (default: false)  
+*In addition with auto.open.command, this boolean flag indicates if multiple files should be open simultaneously*
+
+`flamy.verbosity.level` "DEBUG" \| "INFO" \| "WARN" \| "ERROR" \| "SILENT"  (default: "INFO")  
+*Controls the verbosity level of flamy.*
+
