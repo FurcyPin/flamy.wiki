@@ -13,7 +13,7 @@ It means you can write the properties either like a regular java.properties file
 For troobleshooting, you can check your configuration with the command `flamy config [--on ENV]`
 This will display all the values that are active in your configuration for the specified environment.
 
-###Global properties
+### Global properties
 `flamy.model.dir.paths` List\[String]    
 *Space-separated list of folder paths where flamy will look for the SQL files of your model.*
 
@@ -25,7 +25,7 @@ This will display all the values that are active in your configuration for the s
 
 `flamy.exec.parallelism` Int  (default: 5)  
 *Controls the maximum number of jobs that flamy is allowed to run simultaneously.*
-###Environment properties
+### Environment properties
  These properties can be set for each environment you wan to configure. Just replace `<ENV>` by the name of the correct environment
 
 `flamy.env.<ENV>.hive.server.uri` String    
@@ -51,7 +51,7 @@ This will display all the values that are active in your configuration for the s
 
 `flamy.env.<ENV>.hive.metastore.jdbc.password` String  (default: "flamyPassword")  
 *JDBC password to use when connecting to the Hive Metastore database. Required in direct mode of the meta.fetcher.*
-###Other properties
+### Other properties
  These are additional, less used, properties.`flamy.run.dir.path` String  (default: "/tmp/flamy-user")  
 *Set the directory in which all the temporary outputs will be written. By default this is a temporary directory created in /tmp/flamy-$USER.*
 
