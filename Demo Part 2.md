@@ -156,7 +156,8 @@ From here, you can :
 
 - Try writing new queries on this example, run and validate them with flamy
 - Try to plug flamy to your own Hive cluster (see the Configuration page)
-- Go to the FAQ + Did You Know pages ? section to learn a few more tricks
+- Go to the [FAQ + Did You Know?](FAQ) section to learn a few more tricks
+- Check out [Flamy's regen](Regen) section to learn about Flamy's most amazing feature
 - Spread the word and star flamy's repo :-)
 
 

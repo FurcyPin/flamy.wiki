@@ -12,4 +12,5 @@
 * [List of Flamy commands](List%20of%20Commands)
 * [FAQ + Did You Know](FAQ)
 * [Flamy Users Discussion Group](https://groups.google.com/forum/#!forum/flamy)
+* [Regen](Regen)
 

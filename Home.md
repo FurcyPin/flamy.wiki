@@ -18,4 +18,5 @@ Quick Links :
   - [List of Flamy commands](List%20of%20Commands)
   - [Frequently Asked Questions + Did You Know](FAQ)
   - [Flamy Users Discussion Group](https://groups.google.com/forum/#!forum/flamy)
+  - [Introduction to the Regen feature](Regen)
 
