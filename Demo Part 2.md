@@ -139,13 +139,13 @@ run the command `flamy --variables "DAY='$(date +%F)'" run nasa_access` every da
 
 The `--dry` option is really useful for testing everything quickly when deploying a new workflow.
 
-Here at Flaminem, we use our own home-made python scheduler, for which we developped a few plugins 
+Here at Flaminem, we use our own home-made python scheduler, for which we developed a few plugins 
 to have a good integration with flamy, and we encourage the community to try using it with their own schedulers.
 
 Thanks to Flamy, we managed to develop, deploy and maintain tens of Hive+Spark workflows, 
-running in production hundreds of Hive queries every day, with a very small team of 3 developpers dedicated to it.
+running in production hundreds of Hive queries every day, with a very small team of 3 developers dedicated to it.
 
-We also developped a command called `regen`, that allows flamy to determine by itself when some 
+We also developed a command called `regen`, that allows flamy to determine by itself when some 
 partitions are outdated compared to their upstream dependencies. 
 You can learn more about it here.
 

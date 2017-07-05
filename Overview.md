@@ -5,7 +5,7 @@
 
 Flamy is a command line tool designed to make all people using SQL on Hadoop being more productive.
 
-It does so by brigging multiple functionnalities, that allows SQL developpers to:
+It does so by brigging multiple functionnalities, that allows SQL developers to:
 - easily and rapidly check the integrity of their queries, even against an evolving database
 - better vizualize and understand the workflows they created
 - easily deploy and execute them on multiple environments
