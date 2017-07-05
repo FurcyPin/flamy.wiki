@@ -6,7 +6,7 @@ For this, Flamy can use either the Thrift client (HiveMetastoreClient) provided 
 While the first method works out of the box, it is often much slower than the second.
 
 In order to grant direct access to the Hive Metastore for Flamy, you need to ask your favorite administrator 
-to create a flamy user and grant it a **read-only** access to the following tables of the metastore (beware, for names are case-sensitives) :
+to create a flamy user and grant it a **read-only** access to the following tables of the metastore (beware, for names are case-sensitive) :
 
 - PARTITIONS
 - TBLS
@@ -38,7 +38,7 @@ and then connect with:
 psql -h localhost -p 7432 hive cloudera-scm
 ```
 
-Otherwise please refer to your backend's documentation.
+Otherwise please refer to your SQL back end's documentation.
 
 
 #### 3. Once connected to the database, create a new user called flamy 

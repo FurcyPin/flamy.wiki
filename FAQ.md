@@ -45,14 +45,14 @@ The configuration `flamy.model.dir.paths` allows you to specify multiple folders
 
 If you want to create a schema with specific properties (location, comment), you can
 add a `CREATE_SCHEMA.hql` inside the schema (.db) folder, which will contain the CREATE statement of your schema. 
-Flamy will safely ignore the location when dry-running localy.
+Flamy will safely ignore the location when dry-running locally.
 
 ### What about views ?
 
 Flamy supports views. To create a view with flamy, all you have to do is to write a `VIEW.hql` 
 statement with the CREATE VIEW statement instead of the `CREATE.hql`.
 
-Views are treated has table when possible, which means that the `show tables`, `describe tables` command will correctly list them,
+Views are treated as table when possible, which means that the `show tables`, `describe tables` command will correctly list them,
 and the `push tables` command will correctly push them, in the right order.
 
 ### Multiple POPULATEs on the same table?
@@ -69,7 +69,7 @@ and be able to execute both queries in parallel.
 ### Hidden files
 
 Files and folder prefixed with a dot `.` or an underscore `_` will be ignore by flamy.
-This follows the same convention as HDFS, and is especially useful when you are developping something
+This follows the same convention as HDFS, and is especially useful when you are developing something
 that is not fully ready yet, but you still want flamy to validate everything.
 
 ### Presets files
@@ -116,7 +116,7 @@ Unfortunately, for now, flamy is not capable of handling Spark job, and we usual
 to populate all the tables required by the spark job with one `flamy run` command, then started 
 the spark job, and finally populated all the tables downstream with another `flamy run` command.
 
-Better handling for Spark jobs is part of the new features we would like to develop, although we now that
+Better handling for Spark jobs is part of the new features we would like to develop, although we know that
 since Spark is much more permissive than the SQL syntax, some features, like the automatic dependency discovery
 or the dry-run will be difficult to extend to Spark.
 

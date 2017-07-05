@@ -1,11 +1,11 @@
 **[HOME](Home)** > **[Regen](Regen)**
 
 
-After two years developping and using flamy, we obtained 
+After two years developing and using flamy, we obtained 
 very high increase in productivity when using Hive, but one of the 
 most time-consuming issue we still had to deal with was 
 making sure that our constantly-evolving data pipelines 
-where always correct and up to date.
+were always correct and up to date.
 
 Imagine that you start with a simple data pipeline
 such as the one we used in the tutorial:
@@ -57,7 +57,7 @@ With flamy's regen, you can now rest assured that your data pipeline is entirely
 
 This is also extremely useful for failure recovery: if you run a workflow with flamy's regen, 
 and one of the query fails for some reason, then by relaunching the command, 
-flamy will automatically skip the queries that were succesfully completed the first time.
+flamy will automatically skip the queries that were successfully completed the first time.
 
 **All this, without having to write any workflow description: just your SQL queries and one flamy command.**
 

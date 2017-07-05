@@ -82,7 +82,7 @@ If not, you can also try right-clicking or ctrl-clicking on the url (fi<span>le:
 
 This is one of flamy's main feature: flamy just parsed the whole `model/` folder, found and parsed all the `CREATE.hql` and `POPULATE.hql` files,
 and build the dependency graph of the tables. 
-Simply put, we have an arrow going from table A to table B if we insert data comming from table A into table B.
+Simply put, we have an arrow going from table A to table B if we insert data coming from table A into table B.
 This is quite different from ORM design diagrams, where arrows symbolize foreign keys relationship, which do not exist in Hive.
 
 As you can see, flamy always proposes two graphs, one 'light graph' to see the relationship between the tables, and another heavier graph that
@@ -99,15 +99,15 @@ graphs printed at :
    file:///tmp/flamy-user/result/graph%20nasa_access_light.png           
 ```
 
-This opens a new window with two new graphs, where only the tables insed the schema nasa_access are displayed, 
+This opens a new window with two new graphs, where only the tables inside the schema nasa_access are displayed, 
 and where the dependencies that do not belong to nasa_access are still summarized in blue.
 
 This `show graph` feature gives you a whole new way to navigate through your Hive table and better understand the architecture
 you or your fellow colleagues have created. 
-This is very useful at every stage of the workflow's life: from early design and code review, to troobleshooting and production.
+This is very useful at every stage of the workflow's life: from early design and code review, to troubleshooting and production.
 
 This command has a few options that are very useful to learn to master, you can get the list by typing `help show graph` or `show graph --help`.
-The most worth to be mentionned are: 
+The most worth to be mentioned are: 
 - '-o --out' : allows you to see the downstream dependencies of a table, very useful when editing or removing a table to see what will be impacted
 - '-I --in-defs' : to see the complete definitions of the upstream dependencies
 - '-v --skip-views' : to see the tables behind the views
@@ -140,7 +140,7 @@ The `check quick` command is able to detect several kind of errors, including
 - Unknown column references
 - Table name not corresponding to the file path
 
-The validation was made to be as close as possible as Hive's, but there might be some discrespancies,
+The validation was made to be as close as possible as Hive's, but there might be some discrepancies,
 for instance, flamy will complain if you insert two columns with the same alias into a table while Hive will not. 
 
 Now that the quick check is valid, let us try the long check:
@@ -174,7 +174,7 @@ do for now is performing a local dry-run.
 The dry-run mode is activated with the "--dry" option, and allows you to check what 
 the command you type is going to do without actually running it. 
 Any query-compile-time error will be spotted, which means that if the --dry run works, the only
-type of error you might encouter when running the command for real will be runtime errors.
+type of error you might encounter when running the command for real will be runtime errors.
 
 The next arguments where a --from and a --to which allows you to ask flamy to run every POPULATE.hql
 related to the tables that are located in the graph between the '--from' tables and the '--to' tables.
@@ -207,7 +207,7 @@ running commands against a remote cluster!
 
 We have seen how flamy helps us visualizing the dependency graph of the Hive queries that we wrote,
 and validating all our queries like a compiler would do. 
-Thanks to this, refactoring a Hive worflow, by renaming a table or a column for instance, has never been so easy.  
+Thanks to this, refactoring a Hive workflow, by renaming a table or a column for instance, has never been so easy.  
 Finally, we saw how flamy is able to execute the query workflow in dry-run mode: this will help us in the next
 part of this tutorial, where we will run queries against a real (sandbox) Hive environment:
 

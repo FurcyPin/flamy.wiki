@@ -1,7 +1,7 @@
 **[HOME](Home)** > **[Configuring Flamy](Configuring%20Flamy)**
 
 Flamy looks for its configuration file at `$FLAMY_HOME/conf/flamy.properties`.
-This location can be overriden when starting `flamy` with the `-config-file` option.
+This location can be overridden when starting `flamy` with the `-config-file` option.
 
 To get started configuring flamy, we recommend to rename the file [`$FLAMY_HOME/conf/flamy.properties.template`](https://github.com/flaminem/flamy/blob/master/conf/flamy.properties.template)
 to `$FLAMY_HOME/conf/flamy.properties` and start editing it.
@@ -10,7 +10,7 @@ Despite the file extension, flamy's configuration uses the [HOCON](https://githu
 which is a superset of both the JSON syntax and the Java properties syntax ([almost](https://github.com/typesafehub/config/blob/master/HOCON.md#java-properties-mapping)). 
 It means you can write the properties either like a regular java.properties file, or choose any level of nesting for your parameters.
 
-For troobleshooting, you can check your configuration with the command `flamy config [--on ENV]`
+For troubleshooting, you can check your configuration with the command `flamy config [--on ENV]`
 This will display all the values that are active in your configuration for the specified environment.
 
 ### Global properties
@@ -26,7 +26,7 @@ This will display all the values that are active in your configuration for the s
 `flamy.exec.parallelism` Int  (default: 5)  
 *Controls the maximum number of jobs that flamy is allowed to run simultaneously.*
 ### Environment properties
- These properties can be set for each environment you wan to configure. Just replace `<ENV>` by the name of the correct environment
+ These properties can be set for each environment you want to configure. Just replace `<ENV>` by the name of the correct environment
 
 `flamy.env.<ENV>.hive.server.uri` String    
 *URI of the Hive Server 2.*
@@ -38,7 +38,7 @@ This will display all the values that are active in your configuration for the s
 *Path to the .hql presets file for this environment. These presets will be executed before every query run against this environment.*
 
 `flamy.env.<ENV>.hive.meta.fetcher.type` "direct" \| "client" \| "default"  (default: "default")  
-*The implementation used to retreive metatada from Hive ('client' or 'direct').*
+*The implementation used to retrieve metadata from Hive ('client' or 'direct').*
 
 `flamy.env.<ENV>.hive.metastore.uri` String    
 *Thrift URI of the Hive Metastore. Required in client mode of the meta.fetcher.*

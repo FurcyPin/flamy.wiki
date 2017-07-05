@@ -60,13 +60,13 @@ Once in the shell, the `help` command will list all the available commands and t
 will help you troubleshoot any configuration issue.
 
 
-### (Optionnal) Running unit tests
+### (Optional) Running unit tests
 
 ```
 sbt test
 ```
 
-### (Optionnal) Granting access for Flamy to the Hive Metastore
+### (Optional) Granting access for Flamy to the Hive Metastore
 
 Flamy can perform some actions such as metadata retrieval from Hive's Metastore.
 It can perform many useful actions such as listing all the schemas, tables, or partitions with useful associated information.
@@ -75,7 +75,7 @@ For this Flamy can use either the Thrift client (HiveMetastoreClient) provided b
 While the first method works out of the box, it is often much slower than the second.
 On the other hand, the JDBC connection requires some configuration on the Hive Metastore's side, [as explained here](Setting%20up%20direct%20Metastore%20access).
 
-### (Optionnal) local install :
+### (Optional) local install :
 
 #### Ubuntu
 In your .basrhc, add this and set FLAMY_HOME to the correct value :
